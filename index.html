@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPortfolio Pro — Full-Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+     <!-- AQUI você linka o CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 900: '#0a0a0f', 800: '#0f0f1a', 700: '#151525', 600: '#1a1a30', 500: '#222240' },
+                        neon: { blue: '#00d4ff', purple: '#7b2ff7', pink: '#ff2d95', cyan: '#00f0ff' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="grid-bg">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center font-mono font-bold text-white text-sm group-hover:shadow-lg group-hover:shadow-neon-blue/20 transition-shadow duration-300">&lt;/&gt;</div>
+                    <span class="font-mono font-semibold text-lg text-white tracking-tight">Gustavo<span class="text-neon-blue">.portfolio</span></span>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#hero" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Início</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Sobre</a>
+                    <a href="#skills" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Habilidades</a>
+                    <a href="#portfolio" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Portfólio</a>
+                    <a href="#services" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Serviços</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Contato</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 bg-dark-900/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8">
+        <button id="mobile-menu-close" class="absolute top-5 right-5 text-gray-300 hover:text-white">
+            <i data-lucide="x" class="w-7 h-7"></i>
+        </button>
+        <a href="#hero" class="mobile-link text-2xl font-medium text-gray-200 hover:text-neon-blue transition-colors">Início</a>
+        <a href="#about" class="mobile-link text-2xl font-medium text-gray-200 hover:text-neon-blue transition-colors">Sobre</a>
+        <a href="#skills" class="mobile-link text-2xl font-medium text-gray-200 hover:text-neon-blue transition-colors">Habilidades</a>
+        <a href="#portfolio" class="mobile-link text-2xl font-medium text-gray-200 hover:text-neon-blue transition-colors">Portfólio</a>
+        <a href="#services" class="mobile-link text-2xl font-medium text-gray-200 hover:text-neon-blue transition-colors">Serviços</a>
+        <a href="#contact" class="mobile-link text-2xl font-medium text-gray-200 hover:text-neon-blue transition-colors">Contato</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <canvas id="particles-canvas"></canvas>
+
+        <!-- Geometric decorations -->
+        <div class="geo-shape w-20 h-20 rounded-lg top-[15%] left-[10%] opacity-30" style="animation-delay: 0s;"></div>
+        <div class="geo-shape w-14 h-14 rounded-full top-[25%] right-[15%] opacity-20 border-neon-purple/20" style="animation-delay: 2s;"></div>
+        <div class="geo-shape w-24 h-24 rounded-lg bottom-[20%] right-[10%] opacity-20 rotate-45" style="animation-delay: 4s;"></div>
+        <div class="geo-shape w-10 h-10 rounded-full bottom-[30%] left-[20%] opacity-25 border-neon-blue/20" style="animation-delay: 1s;"></div>
+
+        <!-- Gradient orbs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-blue/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-purple/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="fade-in mb-4">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-700/60 border border-dark-500/50 text-sm font-mono text-neon-blue backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-neon-blue animate-pulse"></span>
+                    Disponível para projetos
+                </span>
+            </div>
+
+            <h1 class="fade-in text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight mb-6" style="transition-delay: 0.1s;">
+                Transformo <span class="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent neon-text-blue">ideias</span><br>
+                em <span id="typing-text" class="typing-cursor bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent"></span>
+            </h1>
+
+            <p class="fade-in text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed" style="transition-delay: 0.2s;">
+                Desenvolvedor Full-Stack especializado em criar soluções digitais de alta performance, com design elegante e código limpo.
+            </p>
+
+            <div class="fade-in flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 0.3s;">
+                <a href="#contact" class="btn-pulse group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-neon-blue to-neon-purple text-white font-semibold text-base hover:shadow-lg hover:shadow-neon-blue/25 transition-all duration-300 hover:-translate-y-0.5">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    Entrar em Contato
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 relative">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-neon-purple/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+                <!-- Photo -->
+                <div class="fade-in-left flex justify-center">
+                    <div class="relative">
+                        <div class="gradient-border">
+                            <img src="http://static.photos/technology/320x240/42" alt="Programador" class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover">
+                        </div>
+                        <!-- Floating tech badges -->
+                        <div class="absolute -top-2 -right-2 px-3 py-1.5 rounded-lg bg-dark-700/90 border border-neon-blue/30 text-xs font-mono text-neon-blue backdrop-blur-sm animate-bounce" style="animation-duration: 3s;">
+                            &lt;/&gt;
+                        </div>
+                        <div class="absolute -bottom-2 -left-2 px-3 py-1.5 rounded-lg bg-dark-700/90 border border-neon-purple/30 text-xs font-mono text-neon-purple backdrop-blur-sm animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
+                            React
+                        </div>
+                        <div class="absolute top-1/2 -right-8 px-3 py-1.5 rounded-lg bg-dark-700/90 border border-neon-pink/30 text-xs font-mono text-neon-pink backdrop-blur-sm animate-bounce" style="animation-duration: 3.5s; animation-delay: 0.5s;">
+                            Node.js
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="fade-in-right">
+                    <span class="text-neon-blue font-mono text-sm tracking-widest uppercase mb-3 block">// Sobre Mim</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        Criando o futuro<br><span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">linha por linha</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        Com mais de 5 anos de experiência em desenvolvimento web, me especializo em construir aplicações robustas e escaláveis. Minha paixão é transformar problemas complexos em soluções elegantes, unindo performance e design em cada projeto.
+                    </p>
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        Domino tanto o front-end quanto o back-end, trabalhando com tecnologias modernas como React, Node.js, Python e bancos de dados SQL/NoSQL. Cada linha de código que escrevo é pensada para performance, manutenibilidade e experiência do usuário.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 rounded-xl bg-dark-700/40 border border-dark-500/30">
+                            <div class="text-3xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">50+</div>
+                            <div class="text-sm text-gray-500 mt-1">Projetos Entregues</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl bg-dark-700/40 border border-dark-500/30">
+                            <div class="text-3xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">5+</div>
+                            <div class="text-sm text-gray-500 mt-1">Anos de Experiência</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl bg-dark-700/40 border border-dark-500/30">
+                            <div class="text-3xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">30+</div>
+                            <div class="text-sm text-gray-500 mt-1">Clientes Satisfeitos</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl bg-dark-700/40 border border-dark-500/30">
+                            <div class="text-3xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">99%</div>
+                            <div class="text-sm text-gray-500 mt-1">Taxa de Satisfação</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 md:py-32 relative">
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-neon-blue/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-neon-blue font-mono text-sm tracking-widest uppercase mb-3 block">// Habilidades</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    Minhas <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Tecnologias</span>
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Domínio nas tecnologias mais demandadas do mercado, sempre em constante evolução.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-x-16 gap-y-8 max-w-5xl mx-auto">
+                <!-- Skill 1 - HTML -->
+                <div class="fade-in skill-item" data-skill="95">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center">
+                                <i data-lucide="file-code" class="w-4 h-4 text-orange-400"></i>
+                            </div>
+                            <span class="font-semibold text-white">HTML</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">95%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="95"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 - CSS -->
+                <div class="fade-in skill-item" data-skill="90" style="transition-delay: 0.05s;">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                                <i data-lucide="palette" class="w-4 h-4 text-blue-400"></i>
+                            </div>
+                            <span class="font-semibold text-white">CSS</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">90%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="90"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 - JavaScript -->
+                <div class="fade-in skill-item" data-skill="92" style="transition-delay: 0.1s;">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center">
+                                <i data-lucide="code-2" class="w-4 h-4 text-yellow-400"></i>
+                            </div>
+                            <span class="font-semibold text-white">JavaScript</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">92%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="92"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 4 - Python -->
+                <div class="fade-in skill-item" data-skill="85" style="transition-delay: 0.15s;">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center">
+                                <i data-lucide="terminal" class="w-4 h-4 text-green-400"></i>
+                            </div>
+                            <span class="font-semibold text-white">Python</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">85%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="85"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 5 - React -->
+                <div class="fade-in skill-item" data-skill="88" style="transition-delay: 0.2s;">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                                <i data-lucide="atom" class="w-4 h-4 text-cyan-400"></i>
+                            </div>
+                            <span class="font-semibold text-white">React</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">88%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="88"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 6 - Node.js -->
+                <div class="fade-in skill-item" data-skill="80" style="transition-delay: 0.25s;">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                                <i data-lucide="server" class="w-4 h-4 text-emerald-400"></i>
+                            </div>
+                            <span class="font-semibold text-white">Node.js</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">80%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="80"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 7 - SQL -->
+                <div class="fade-in skill-item" data-skill="75" style="transition-delay: 0.3s;">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center">
+                                <i data-lucide="database" class="w-4 h-4 text-indigo-400"></i>
+                            </div>
+                            <span class="font-semibold text-white">SQL</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">75%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="75"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 8 - TypeScript -->
+                <div class="fade-in skill-item" data-skill="82" style="transition-delay: 0.35s;">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                                <i data-lucide="braces" class="w-4 h-4 text-blue-300"></i>
+                            </div>
+                            <span class="font-semibold text-white">TypeScript</span>
+                        </div>
+                        <span class="font-mono text-neon-blue text-sm">82%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-700 overflow-hidden">
+                        <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neon-blue to-neon-purple" data-width="82"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 md:py-32 relative">
+        <div class="absolute top-1/2 right-0 w-72 h-72 bg-neon-purple/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-neon-blue font-mono text-sm tracking-widest uppercase mb-3 block">// Portfólio</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    Projetos <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Recentes</span>
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Uma seleção dos meus melhores trabalhos, demonstrando expertise em diferentes stacks.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="fade-in portfolio-card rounded-2xl bg-dark-700/50 border border-dark-500/30 overflow-hidden backdrop-blur-sm">
+                    <div class="relative overflow-hidden group">
+                        <img src="http://static.photos/technology/640x360/10" alt="Projeto 1" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                            <span class="text-white font-medium text-sm">Plataforma SaaS</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-white mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">Plataforma completa de e-commerce com sistema de pagamento integrado, dashboard admin e gestão de estoque em tempo real.</p>
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-md bg-neon-blue/10 text-neon-blue text-xs font-mono">React</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neon-purple/10 text-neon-purple text-xs font-mono">Node.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-green-500/10 text-green-400 text-xs font-mono">MongoDB</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-neon-blue text-sm font-medium hover:gap-3 transition-all duration-300">
+                            Ver Projeto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="fade-in portfolio-card rounded-2xl bg-dark-700/50 border border-dark-500/30 overflow-hidden backdrop-blur-sm" style="transition-delay: 0.1s;">
+                    <div class="relative overflow-hidden group">
+                        <img src="http://static.photos/abstract/640x360/25" alt="Projeto 2" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                            <span class="text-white font-medium text-sm">Dashboard Analytics</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-white mb-2">Analytics Dashboard</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">Dashboard interativo com visualizações de dados em tempo real, gráficos dinâmicos e relatórios automatizados.</p>
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-md bg-neon-blue/10 text-neon-blue text-xs font-mono">Next.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-yellow-500/10 text-yellow-400 text-xs font-mono">Python</span>
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 text-xs font-mono">PostgreSQL</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-neon-blue text-sm font-medium hover:gap-3 transition-all duration-300">
+                            Ver Projeto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="fade-in portfolio-card rounded-2xl bg-dark-700/50 border border-dark-500/30 overflow-hidden backdrop-blur-sm" style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden group">
+                        <img src="http://static.photos/minimal/640x360/55" alt="Projeto 3" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                            <span class="text-white font-medium text-sm">App de Produtividade</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-white mb-2">Task Manager Pro</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">Aplicação de gestão de tarefas com colaboração em equipe, notificações inteligentes e integração com APIs externas.</p>
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 text-xs font-mono">React</span>
+                            <span class="px-2.5 py-1 rounded-md bg-red-500/10 text-red-400 text-xs font-mono">Firebase</span>
+                            <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-300 text-xs font-mono">TypeScript</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-neon-blue text-sm font-medium hover:gap-3 transition-all duration-300">
+                            Ver Projeto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="fade-in portfolio-card rounded-2xl bg-dark-700/50 border border-dark-500/30 overflow-hidden backdrop-blur-sm" style="transition-delay: 0.3s;">
+                    <div class="relative overflow-hidden group">
+                        <img src="http://static.photos/workspace/640x360/33" alt="Projeto 4" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                            <span class="text-white font-medium text-sm">API RESTful</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-white mb-2">RESTful API Suite</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">API robusta e documentada com autenticação JWT, rate limiting, caching e arquitetura microservices.</p>
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-mono">Node.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-red-500/10 text-red-400 text-xs font-mono">Redis</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neon-blue/10 text-neon-blue text-xs font-mono">Docker</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-neon-blue text-sm font-medium hover:gap-3 transition-all duration-300">
+                            Ver Projeto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="fade-in portfolio-card rounded-2xl bg-dark-700/50 border border-dark-500/30 overflow-hidden backdrop-blur-sm" style="transition-delay: 0.4s;">
+                    <div class="relative overflow-hidden group">
+                        <img src="http://static.photos/education/640x360/18" alt="Projeto 5" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                            <span class="text-white font-medium text-sm">Plataforma Educacional</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-white mb-2">E-Learning Platform</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">Plataforma de ensino online com videoaulas, sistema de progresso, quizzes interativos e certificados digitais.</p>
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-md bg-neon-purple/10 text-neon-purple text-xs font-mono">Next.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neon-blue/10 text-neon-blue text-xs font-mono">GraphQL</span>
+                            <span class="px-2.5 py-1 rounded-md bg-orange-500/10 text-orange-400 text-xs font-mono">AWS</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-neon-blue text-sm font-medium hover:gap-3 transition-all duration-300">
+                            Ver Projeto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="fade-in portfolio-card rounded-2xl bg-dark-700/50 border border-dark-500/30 overflow-hidden backdrop-blur-sm" style="transition-delay: 0.5s;">
+                    <div class="relative overflow-hidden group">
+                        <img src="http://static.photos/cityscape/640x360/77" alt="Projeto 6" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                            <span class="text-white font-medium text-sm">App Mobile</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-white mb-2">Urban Mobility App</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">Aplicativo de mobilidade urbana com mapas em tempo real, sistema de rotas otimizadas e pagamento integrado.</p>
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-300 text-xs font-mono">React Native</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-mono Express</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neon-pink/10 text-neon-pink text-xs font-mono">Maps API</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-neon-blue text-sm font-medium hover:gap-3 transition-all duration-300">
+                            Ver Projeto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 md:py-32 relative">
+        <div class="absolute top-0 left-1/3 w-72 h-72 bg-neon-blue/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-neon-blue font-mono text-sm tracking-widest uppercase mb-3 block">// Serviços</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    Como Posso <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Ajudar</span>
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Soluções completas para transformar sua visão em realidade digital.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="fade-in service-card p-7 rounded-2xl bg-dark-700/30 border border-dark-500/30 backdrop-blur-sm">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-blue/5 flex items-center justify-center mb-5 border border-neon-blue/20">
+                        <i data-lucide="layout" class="w-7 h-7 text-neon-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Front-end Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Interfaces modernas, responsivas e performáticas com React, Next.js e as melhores práticas de UX/UI.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="fade-in service-card p-7 rounded-2xl bg-dark-700/30 border border-dark-500/30 backdrop-blur-sm" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-neon-purple/20 to-neon-purple/5 flex items-center justify-center mb-5 border border-neon-purple/20">
+                        <i data-lucide="server" class="w-7 h-7 text-neon-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Back-end Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">APIs robustas, arquitetura escalável e microsserviços com Node.js, Python e bancos de dados SQL/NoSQL.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="fade-in service-card p-7 rounded-2xl bg-dark-700/30 border border-dark-500/30 backdrop-blur-sm" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-neon-pink/20 to-neon-pink/5 flex items-center justify-center mb-5 border border-neon-pink/20">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-neon-pink"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Mobile Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Aplicativos nativos e híbridos com React Native, performance otimizada e experiência fluida.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="fade-in service-card p-7 rounded-2xl bg-dark-700/30 border border-dark-500/30 backdrop-blur-sm" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 flex items-center justify-center mb-5 border border-emerald-500/20">
+                        <i data-lucide="cloud" class="w-7 h-7 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Cloud & DevOps</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Deploy automatizado, CI/CD, containers Docker e infraestrutura na AWS, GCP ou Azure.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="fade-in service-card p-7 rounded-2xl bg-dark-700/30 border border-dark-500/30 backdrop-blur-sm" style="transition-delay: 0.4s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-yellow-500/5 flex items-center justify-center mb-5 border border-yellow-500/20">
+                        <i data-lucide="database" class="w-7 h-7 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Database Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Modelagem, otimização e gestão de bancos de dados relacionais e não-relacionais de alta performance.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="fade-in service-card p-7 rounded-2xl bg-dark-700/30 border border-dark-500/30 backdrop-blur-sm" style="transition-delay: 0.5s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center mb-5 border border-cyan-500/20">
+                        <i data-lucide="search" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">SEO & Performance</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Otimização de performance, acessibilidade e SEO técnico para máxima visibilidade e velocidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 relative">
+        <div class="absolute bottom-0 right-1/4 w-72 h-72 bg-neon-purple/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 left-0 w-72 h-72 bg-neon-blue/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-neon-blue font-mono text-sm tracking-widest uppercase mb-3 block">// Contato</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    Vamos <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Conversar</span>
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Tem um projeto em mente? Entre em contato e vamos transformar sua ideia em realidade.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- Contact Form -->
+                <div class="fade-in-left">
+                    <form id="contact-form" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2" for="name">Nome</label>
+                            <input type="text" id="name" name="name" required placeholder="Seu nome completo"
+                                class="w-full px-4 py-3.5 rounded-xl bg-dark-700/50 border border-dark-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-neon-blue/50 focus:ring-1 focus:ring-neon-blue/20 transition-all duration-300 font-mono text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2" for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="seu@email.com"
+                                class="w-full px-4 py-3.5 rounded-xl bg-dark-700/50 border border-dark-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-neon-blue/50 focus:ring-1 focus:ring-neon-blue/20 transition-all duration-300 font-mono text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2" for="message">Mensagem</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Descreva seu projeto ou ideia..."
+                                class="w-full px-4 py-3.5 rounded-xl bg-dark-700/50 border border-dark-500/50 text-white placeholder-gray-500 focus:outline-none focus:border-neon-blue/50 focus:ring-1 focus:ring-neon-blue/20 transition-all duration-300 font-mono text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-pulse w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-neon-blue to-neon-purple text-white font-semibold hover:shadow-lg hover:shadow-neon-blue/25 transition-all duration-300 hover:-translate-y-0.5">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="fade-in-right flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-neon-blue"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium mb-1">Email</h4>
+                                <p class="text-gray-400 text-sm">gustavoavilavat@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-neon-purple"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium mb-1">Localização</h4>
+                                <p class="text-gray-400 text-sm">São Paulo, Brasil</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-neon-pink"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium mb-1">Disponibilidade</h4>
+                                <p class="text-gray-400 text-sm">Seg - Sex, 9h - 18h (BRT)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="mt-10 pt-8 border-t border-dark-500/30">
+                        <p class="text-gray-500 text-sm mb-4">Me encontre nas redes</p>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="social-icon w-11 h-11 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-500">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-icon w-11 h-11 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center text-gray-400 hover:text-[#0A66C2] hover:border-[#0A66C2]/30">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-icon w-11 h-11 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center text-gray-400 hover:text-[#1DA1F2] hover:border-[#1DA1F2]/30">
+                                <i data-lucide="twitter" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-icon w-11 h-11 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center text-gray-400 hover:text-[#E4405F] hover:border-[#E4405F]/30">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-icon w-11 h-11 rounded-xl bg-dark-700/50 border border-dark-500/30 flex items-center justify-center text-gray-400 hover:text-red-400 hover:border-red-400/30">
+                                <i data-lucide="youtube" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-dark-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-gray-500 text-sm font-mono">&copy; 2025 Gustavo.portfolio — Todos os direitos reservados.</p>
+            <p class="text-gray-600 text-xs font-mono">Feito com <span class="text-neon-pink">♥</span> e muito <span class="text-neon-blue">&lt;código/&gt;</span></p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <span id="toast-message">Mensagem enviada com sucesso!</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===================== PARTICLES BACKGROUND =====================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        const opacity = (1 - dist / 120) * 0.15;
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+            particles.forEach(p => {
+                const dx = mouse.x - p.x;
+                const dy = mouse.y - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 100) {
+                    p.x -= dx * 0.02;
+                    p.y -= dy * 0.02;
+                }
+            });
+        });
+
+        // ===================== TYPING EFFECT =====================
+        const typingWords = ['código', 'soluções', 'aplicações', 'experiências', 'inovação'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const currentWord = typingWords[wordIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % typingWords.length;
+                speed = 300;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+        // ===================== SCROLL ANIMATIONS =====================
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Animate skill bars
+                    if (entry.target.classList.contains('skill-item')) {
+                        const bar = entry.target.querySelector('.skill-bar-fill');
+                        if (bar) {
+                            const width = bar.getAttribute('data-width');
+                            setTimeout(() => {
+                                bar.style.width = width + '%';
+                            }, 200);
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .skill-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===================== NAVBAR SCROLL EFFECT =====================
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                navbar.style.background = 'rgba(10, 10, 15, 0.85)';
+                navbar.style.backdropFilter = 'blur(20px)';
+                navbar.style.borderBottom = '1px solid rgba(34, 34, 64, 0.3)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = 'none';
+            }
+
+            // Active nav link
+            const sections = document.querySelectorAll('section[id]');
+            sections.forEach(section => {
+                const top = section.offsetTop - 100;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                const link = document.querySelector(`.nav-link[href="#${id}"]`);
+                if (link) {
+                    if (currentScroll >= top && currentScroll < top + height) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                }
+            });
+
+            lastScroll = currentScroll;
+        });
+
+        // ===================== MOBILE MENU =====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===================== CONTACT FORM =====================
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Substitua este número pelo seu WhatsApp com DDI + DDD sem sinais.
+        // Exemplo: Brasil 55, São Paulo 11 => 5511999999999
+        const whatsappNumber = '5564999551499';
+
+        function showToast(message, duration = 3000) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (name && email && message) {
+                const whatsappText = `Olá! Meu nome é ${name}.\n\nEmail: ${email}\n\nMensagem:\n${message}`;
+                const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(whatsappText)}`;
+
+                window.open(whatsappUrl, '_blank');
+                showToast('Abrindo WhatsApp... 📱', 4000);
+                contactForm.reset();
+            } else {
+                showToast('Por favor, preencha todos os campos.', 3000);
+            }
+        });
+
+        // ===================== SMOOTH SCROLL =====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Re-create icons after DOM changes
+        setTimeout(() => lucide.createIcons(), 100);
+    </script>
+</body>
+</html>
